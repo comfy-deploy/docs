@@ -56,7 +56,7 @@ export const baseOptions: BaseLayoutProps = {
       label: "Email support",
       text: "Support",
       icon: <Mail />,
-      url: "mailto:karrix@comfydeploy.com,nick@comfydeploy.com",
+      url: "mailto:founders@comfydeploy.com",
     },
   ],
 };
