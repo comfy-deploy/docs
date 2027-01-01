@@ -9,7 +9,7 @@ ComfyDeploy V2 APIs bring significant improvements in performance and features. 
 
 ### Step 1: Ensure ComfyDeploy node is up-to-date
 
-Reccomend to use [`v2.1.0`](https://github.com/BennyKok/comfyui-deploy/releases/tag/v2.1.0) aka `62f8e388bb5217bb0472cb14bd7bf2d417225017` or any recent version 
+Use [`v2.3.11`](https://github.com/comfy-deploy/custom-node/commit/0f75c4d362e3841748db3f5d0d1db8859099dc92), which is commit `0f75c4d362e3841748db3f5d0d1db8859099dc92`.
 
 ![ComfyDeploy node version](https://cd-public-misc.s3.us-east-1.amazonaws.com/CleanShot+2025-03-24+at+09.48.53%402x.png)
 
@@ -20,12 +20,10 @@ Reccomend to use [`v2.1.0`](https://github.com/BennyKok/comfyui-deploy/releases/
 For runpod, you will have to update your own docker image configuration,
 
 ```dockerfile
-# v2.1.0
-RUN git clone https://github.com/BennyKok/comfyui-deploy.git && cd comfyui-deploy && git reset --hard 62f8e388bb5217bb0472cb14bd7bf2d417225017
+# v2.3.11
+RUN git clone https://github.com/comfy-deploy/custom-node comfyui-deploy && cd comfyui-deploy && git fetch origin 0f75c4d362e3841748db3f5d0d1db8859099dc92 && git reset --hard 0f75c4d362e3841748db3f5d0d1db8859099dc92
 RUN cd comfyui-deploy && pip3 install -r requirements.txt
 ```
-
-or by using our latest pre-built image `bennykok/comfydeploy-runpod-worker`
 
 ### Step 2: Update API integration
 

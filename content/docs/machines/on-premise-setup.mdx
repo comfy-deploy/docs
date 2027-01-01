@@ -51,9 +51,10 @@ mkdir -p /private_models/input /comfyui/custom_nodes /comfyui/models
 ```bash
 # Install ComfyDeploy custom node
 cd /comfyui/custom_nodes
-git clone https://github.com/BennyKok/comfyui-deploy --recursive
+git clone https://github.com/comfy-deploy/custom-node comfyui-deploy
 cd comfyui-deploy
-git reset --hard 7b734c415aabd51b8bb8fad9fd719032b3b8a36fa
+git fetch origin 0f75c4d362e3841748db3f5d0d1db8859099dc92
+git reset --hard 0f75c4d362e3841748db3f5d0d1db8859099dc92
 if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
 if [ -f install.py ]; then python install.py || echo 'install script failed'; fi
 
@@ -104,9 +105,9 @@ RUN git clone https://github.com/comfyanonymous/ComfyUI.git /comfyui
 WORKDIR /comfyui
 RUN python3 -m pip install -r requirements.txt
 WORKDIR /comfyui/custom_nodes
-RUN git clone https://github.com/BennyKok/comfyui-deploy --recursive
+RUN git clone https://github.com/comfy-deploy/custom-node comfyui-deploy
 WORKDIR /comfyui/custom_nodes/comfyui-deploy
-RUN git reset --hard 7b734c415aabd51b8bb8fad9fd719032b3b8a36fa && \
+RUN git fetch origin 0f75c4d362e3841748db3f5d0d1db8859099dc92 && git reset --hard 0f75c4d362e3841748db3f5d0d1db8859099dc92 && \
     if [ -f requirements.txt ]; then python3 -m pip install -r requirements.txt; fi && \
     if [ -f install.py ]; then python3 install.py || echo 'install script failed'; fi
 RUN mkdir -p /private_models/input
@@ -195,9 +196,7 @@ tunnels:
 
 ## Enterprise Support
 
-Need help with enterprise deployment, custom integrations, or scaling? Book a call with our team:
-
-**[Schedule Enterprise Demo](https://cal.com/team/comfy-deploy/demo?layout=mobile)**
+Need help with enterprise deployment, custom integrations, or scaling? Email us at [founders@comfydeploy.com](mailto:founders@comfydeploy.com).
 
 Our enterprise support includes:
 - Custom deployment assistance
